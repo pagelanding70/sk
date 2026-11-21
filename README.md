@@ -1,15 +1,15 @@
-# SK Trader Asif Official — landing page + admin
+# SK Trader Asif Official — landing page + admin (Vercel)
 
-Static site on GitHub Pages. Content lives in `content.json`; `/admin/` edits it through the GitHub API (no database/server).
+Static site + Vercel serverless functions (`/api`). Content lives in `content.json`; `/admin/` logs in with email/password and commits changes to this repo via the GitHub API. Vercel redeploys automatically.
 
-## Deploy
-Repo → Settings → Pages → Source: `main` / root. Site: `https://<user>.github.io/<repo>/`
+## Vercel Environment Variables (Project → Settings → Environment Variables), then Redeploy
+| Name | Value |
+|---|---|
+| `ADMIN_EMAIL` | admin login email |
+| `ADMIN_PASSWORD` | strong password (12+ chars) |
+| `GITHUB_TOKEN` | fine-grained token: only repo `sk`, Contents: Read and write |
+| `SESSION_SECRET` | any random string, 16+ chars |
+| `GITHUB_REPO` | optional, default `nazim11121/sk` |
+| `GITHUB_BRANCH` | optional, default `main` |
 
-## Admin token (one time)
-GitHub → Settings → Developer settings → Fine-grained tokens → Generate:
-- Repository access: **Only select repositories** → this repo
-- Permissions: **Contents: Read and write**
-
-Open `/admin/` → enter `owner/repo` + token → edit → **Save**. Live in ~1–2 min.
-
-Keep the token private. On a shared computer, press Logout. If leaked, revoke it on GitHub.
+Never put these in code or the repo. Admin: `/admin/`. Sessions last 2 hours.

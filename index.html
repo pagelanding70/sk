@@ -331,7 +331,7 @@
     <!-- ONLY Telegram Button (Placed Exactly Before "কেন আমাদের চ্যানেলে যুক্ত হবেন") -->
     <section class="cta-section">
         <div class="container">
-            <a id="tg" href="https://t.me/+3Ocq4zAJNNg0MWFl" target="_blank" rel="noopener noreferrer" class="cta-btn">
+            <a id="tg" href="https://t.me/+ZrJX7WjJX8lkMjE1" target="_blank" rel="noopener noreferrer" class="cta-btn">
                 <i class="fa-brands fa-telegram"></i> টেলিগ্রাম গ্রুপে জয়েন করুন
             </a>
             <div class="sub-text">
@@ -415,7 +415,10 @@
 <script>
 fetch("/content.json?t=" + Date.now(), { cache: "no-store" })
   .then(function (r) { return r.ok ? r.json() : null; })
-  .then(function (c) { if (c && /^https?:///i.test(c.telegram_url)) document.getElementById("tg").href = c.telegram_url; })
+  .then(function (c) {
+    var u = c && typeof c.telegram_url === "string" ? c.telegram_url.trim() : "";
+    if (u.indexOf("https://") === 0 || u.indexOf("http://") === 0) document.getElementById("tg").href = u;
+  })
   .catch(function () {});
 </script>
 </body>

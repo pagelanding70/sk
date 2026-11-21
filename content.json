@@ -5,16 +5,31 @@
   "badge": "OFFICIAL TRADING COMMUNITY",
   "title": "SK Trader Asif Official",
   "subtitle": "Daily Market Update, Trading Guideline এবং Educational Content পেতে আমাদের Official Telegram Community-তে Join করুন।",
-  "button1": { "text": "JOIN TELEGRAM NOW", "url": "https://t.me/+eL59oyK_4PI0NTA1" },
+  "button1": {
+    "text": "JOIN TELEGRAM NOW",
+    "url": "https://t.me/+eL59oyK_4PI0NTA1"
+  },
   "desc": "Trading সম্পর্কে নতুন কিছু শিখতে, Market Update দেখতে এবং বিভিন্ন Trading Guideline ও Educational Content পেতে আমাদের Telegram Community-তে যুক্ত হতে পারেন।",
   "features_title": "আমাদের",
   "features_title_span": "Community Features",
   "features": [
-    { "icon": "stock-share", "label": "Trading Support" },
-    { "icon": "graph", "label": "Market Analysis" },
-    { "icon": "book", "label": "Smart Learning" }
+    {
+      "icon": "stock-share",
+      "label": "Trading Support"
+    },
+    {
+      "icon": "graph",
+      "label": "Market Analysis"
+    },
+    {
+      "icon": "book",
+      "label": "Smart Learning"
+    }
   ],
-  "button2": { "text": "JOIN OUR TELEGRAM", "url": "https://t.me/+6btWw-A46-Q2ODdl" },
+  "button2": {
+    "text": "JOIN OUR TELEGRAM",
+    "url": "https://t.me/+6btWw-A46-Q2ODdl"
+  },
   "info": "Official Telegram Community-তে Join করতে উপরের যেকোনো একটি button-এ click করুন।",
   "privacy_title": "Privacy Policy",
   "privacy": [
@@ -23,5 +38,5 @@
     "আমরা এই পেজের মাধ্যমে কোনো login, payment বা registration information গ্রহণ করি না।",
     "আপনার privacy আমাদের কাছে গুরুত্বপূর্ণ।"
   ],
-  "footer": "© 2026 SK Trader Asif Official. All rights reserved."
+  "footer": "© 2026 SK Trader Official. All rights reserved."
 }

@@ -1,7 +1,6 @@
 const { authed, guard, gh, clean, putFile, BRANCH } = require("./_lib");
 
-// GET  -> current content.json (fresh from GitHub)
-// POST -> save content {content: {...}}
+// GET -> current content.json   POST -> save {content:{telegram_url}}
 module.exports = async (req, res) => {
   const method = req.method === "POST" ? "POST" : "GET";
   if (!guard(req, res, method)) return;
@@ -12,7 +11,7 @@ module.exports = async (req, res) => {
       return res.status(200).json(JSON.parse(Buffer.from(f.content, "base64").toString("utf8")));
     }
     const data = clean((req.body || {}).content);
-    await putFile("content.json", Buffer.from(JSON.stringify(data, null, 2) + "\n").toString("base64"), "admin: update content");
+    await putFile("content.json", Buffer.from(JSON.stringify(data, null, 2) + "\n").toString("base64"), "admin: update telegram link");
     res.status(200).json({ ok: true });
   } catch (e) {
     res.status(400).json({ error: e.message });

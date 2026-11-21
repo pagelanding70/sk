@@ -1,40 +1,422 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SK Trader Asif Official</title>
-<meta name="description" content="">
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Trading Mastery | Logic-Based Trading Signals</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0c0814;
+            --card-bg: rgba(26, 18, 43, 0.85);
+            --primary-accent: #f59e0b; /* Neon Gold */
+            --primary-gradient: linear-gradient(135deg, #f59e0b 0%, #ec4899 100%);
+            --text-white: #ffffff;
+            --text-gray: #a1a1aa;
+            --badge-bg: rgba(245, 158, 11, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            line-height: 1.5;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.1) 0%, transparent 60%),
+                radial-gradient(circle at 100% 100%, rgba(236, 72, 153, 0.08) 0%, transparent 50%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--badge-bg);
+            color: var(--primary-accent);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.35;
+            margin-bottom: 14px;
+            color: #ffffff;
+        }
+
+        .hero h1 span {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .hero p {
+            font-size: 15px;
+            color: var(--text-gray);
+            max-width: 650px;
+            margin: 0 auto 10px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 24px 0 32px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 16px 8px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .stat-item h2 {
+            font-size: 22px;
+            color: var(--primary-accent);
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .stat-item p {
+            color: var(--text-gray);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        /* Single Center CTA Section (Placed right before "কেন আমাদের চ্যানেলে যুক্ত হবেন") */
+        .cta-section {
+            text-align: center;
+            margin: 20px 0 35px;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--primary-gradient);
+            color: #0c0814;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 18px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+            width: 100%;
+            max-width: 380px;
+            transition: transform 0.2s ease;
+            animation: pulse-glow 2s infinite;
+        }
+
+        .cta-btn:active {
+            transform: scale(0.97);
+        }
+
+        .cta-btn i {
+            font-size: 22px;
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6);
+            }
+            70% {
+                box-shadow: 0 0 0 16px rgba(245, 158, 11, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+            }
+        }
+
+        .sub-text {
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .sub-text i {
+            color: var(--primary-accent);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 10px 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            text-align: left;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            background: rgba(245, 158, 11, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--primary-accent);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .card-content h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+            color: var(--text-white);
+            font-weight: 600;
+        }
+
+        .card-content p {
+            color: var(--text-gray);
+            font-size: 13.5px;
+            line-height: 1.45;
+        }
+
+        /* Why Logic Section */
+        .why-logic {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(245, 158, 11, 0.03) 100%);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 20px;
+            padding: 20px 16px;
+            margin: 20px 0 30px;
+        }
+
+        .why-logic h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .why-logic p.intro {
+            color: var(--text-gray);
+            font-size: 13.5px;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .why-list {
+            list-style: none;
+        }
+
+        .why-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .why-list li i {
+            color: var(--primary-accent);
+            font-size: 16px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 24px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-gray);
+            font-size: 12px;
+        }
+
+        /* Tablet & Desktop Optimizations */
+        @media (min-width: 640px) {
+            .hero h1 { font-size: 34px; }
+            .hero p { font-size: 16px; }
+            .grid { grid-template-columns: repeat(2, 1fr); }
+            .card { flex-direction: column; text-align: left; }
+            .card-icon { margin-bottom: 8px; }
+        }
+
+        @media (min-width: 1024px) {
+            .hero h1 { font-size: 40px; }
+            .grid { grid-template-columns: repeat(4, 1fr); }
+        }
+        /* match original WordPress rendering */
+        .hero { padding-top: 50px; }
+        .why-logic h2, .why-logic b { font-weight: 400; }
+    </style>
 </head>
 <body>
-<div class="page">
-  <div class="logo-box"><img class="site-logo" id="logo" alt="Logo"></div>
-  <div class="badge" id="badge"></div>
-  <h1 class="brand-title" id="title"></h1>
-  <p class="subtitle" id="subtitle"></p>
 
-  <div class="main-card">
-    <div class="join-wrap">
-      <a class="join-btn" id="btn1" target="_blank" rel="noopener noreferrer">
-        <img src="https://img.icons8.com/ios-filled/50/04100d/telegram.png" alt="Telegram"><span></span>
-      </a>
-    </div>
-    <p class="desc" id="desc"></p>
-    <h2 class="section-title"><span id="ft-pre"></span> <span id="ft-span"></span></h2>
-    <div class="features" id="features"></div>
-    <div class="join-wrap">
-      <a class="join-btn" id="btn2" target="_blank" rel="noopener noreferrer">
-        <img src="https://img.icons8.com/ios-filled/50/04100d/telegram.png" alt="Telegram"><span></span>
-      </a>
-    </div>
-    <div class="info-box"><p id="info"></p></div>
-    <div class="privacy"><h2 id="privacy-title"></h2><div id="privacy"></div></div>
-  </div>
-  <div class="footer" id="footer"></div>
-</div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <span class="badge"><i class="fa-solid fa-bolt"></i> অন্ধভাবে নয়, লজিক দিয়ে ট্রেড শিখুন</span>
+            <h1>শুধু সিগন্যাল নয়, সাথে জানুন <span>ট্রেড নেওয়ার আসল লজিক!</span></h1>
+            <p>অন্ধভাবে কপি না করে শিখুন এবং নিজে ট্রেড করে দীর্ঘমেয়াদী প্রফিটেবল ট্রেডার হন। প্রতিদিন ফ্রি সিগন্যাল ও চার্ট অ্যানালাইসিস আপডেট পেতে যুক্ত থাকুন।</p>
+        </div>
+    </section>
 
-<script src="content.js"></script>
-<script src="app.js"></script>
+    <!-- Stats Grid -->
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h2>১০০%</h2>
+                <p>লজিক ভিত্তিক</p>
+            </div>
+            <div class="stat-item">
+                <h2>২৪/৭</h2>
+                <p>মার্কেট সাপোর্ট</p>
+            </div>
+            <div class="stat-item">
+                <h2>ফ্রি</h2>
+                <p>লার্নিং গাইড</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ONLY Telegram Button (Placed Exactly Before "কেন আমাদের চ্যানেলে যুক্ত হবেন") -->
+    <section class="cta-section">
+        <div class="container">
+            <a id="tg" href="https://t.me/+3Ocq4zAJNNg0MWFl" target="_blank" rel="noopener noreferrer" class="cta-btn">
+                <i class="fa-brands fa-telegram"></i> টেলিগ্রাম গ্রুপে জয়েন করুন
+            </a>
+            <div class="sub-text">
+                <i class="fa-solid fa-shield-halved"></i> ১০০% ফ্রি এক্সেস • কোনো চার্জ নেই
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">কেন আমাদের চ্যানেলে যুক্ত হবেন?</h2>
+            <div class="grid">
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>লজিক ভিত্তিক সিগন্যাল</h3>
+                        <p>ট্রেড নেওয়ার কারণ—সাপোর্ট, রেজিস্ট্যান্স ও ট্রেন্ডলাইন চার্টসহ বুঝিয়ে দেওয়া হয়।</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>নতুনদের জন্য সহজ</h3>
+                        <p>ট্রেডিংয়ে একদম নতুন হলেও আমাদের গাইডলাইন দেখে সহজে শিখতে ও ট্রেড করতে পারবেন।</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>রিস্ক ম্যানেজমেন্ট</h3>
+                        <p>লসের হাত থেকে বাঁচতে এবং অ্যাকাউন্ট সেফ রেখে প্রফিট ধরে রাখার সঠিক টিপস।</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>ডেইলি মার্কেট আপডেট</h3>
+                        <p>প্রতিদিন মার্কেট কোন দিকে যেতে পারে তার টেকনিক্যাল অ্যানালাইসিস ফ্রি আপডেট।</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Logic Section -->
+    <div class="container">
+        <section class="why-logic">
+            <h2>অন্ধ সিগন্যাল ফলো করে লস বন্ধ করুন!</h2>
+            <p class="intro">সাধারণ চ্যানেলে শুধু Buy/Sell দেওয়া হয়, শিখতে পারবেন না। আমরা বিশ্বাস করি: <b>শিক্ষা + সঠিক লজিক = টেকসই প্রফিট।</b></p>
+            
+            <ul class="why-list">
+                <li><i class="fa-solid fa-circle-check"></i> প্রপার চার্ট অ্যানালাইসিস স্ক্রিনশট</li>
+                <li><i class="fa-solid fa-circle-check"></i> সঠিক Entry point, Stop Loss (SL) & Take Profit (TP)</li>
+                <li><i class="fa-solid fa-circle-check"></i> নিয়মিত সাপোর্ট ও নির্দেশিকা</li>
+            </ul>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 All Rights Reserved.</p>
+            <p style="font-size: 11px; margin-top: 4px; opacity: 0.7;">ডিসক্লেইমার: ট্রেডিং ঝুঁকিপূর্ণ। আর্থিক সিদ্ধান্তের আগে নিজের বুদ্ধিমত্তা ব্যবহার করুন।</p>
+        </div>
+    </footer>
+
+<script>
+fetch("/content.json?t=" + Date.now(), { cache: "no-store" })
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (c) { if (c && /^https?:///i.test(c.telegram_url)) document.getElementById("tg").href = c.telegram_url; })
+  .catch(function () {});
+</script>
 </body>
 </html>

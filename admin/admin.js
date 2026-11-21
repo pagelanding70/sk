@@ -4,7 +4,7 @@ const msg = (t, ok = true) => { $("msg").className = ok ? "ok" : "err"; $("msg")
 const get = (o, p) => p.split(".").reduce((a, k) => (a ? a[k] : undefined), o);
 const put = (o, p, v) => { const ks = p.split("."); const l = ks.pop(); ks.reduce((a, k) => (a[k] = a[k] || {}), o)[l] = v; };
 const clone = (x) => JSON.parse(JSON.stringify(x));
-const fixLogo = (u) => (/^https?:/.test(u) ? u : "../" + u);
+const fixLogo = (u) => (/^https?:/.test(u) ? u : "/" + u);
 
 let state = clone(DEFAULT_CONTENT);
 

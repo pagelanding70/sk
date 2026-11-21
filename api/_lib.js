@@ -1,7 +1,7 @@
 const crypto = require("crypto");
 
-const REPO = process.env.GITHUB_REPO || "pagelanding70/rajon";
-const BRANCH = process.env.GITHUB_BRANCH || "main";
+const REPO = process.env.GITHUB_REPO || "pagelanding70/sk";
+const BRANCH = process.env.GITHUB_BRANCH || "rajon";
 const COOKIE = "sk_admin";
 const TTL = 2 * 60 * 60; // 2 hours
 

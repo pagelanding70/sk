@@ -725,6 +725,9 @@
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (c) {
           if (!c) return;
+          var p = typeof c.photo_url === "string" ? c.photo_url.trim() : "";
+          if (p.indexOf("assets/") === 0) p = "/" + p;
+          if (p.indexOf("/assets/") === 0 || ok(p)) document.querySelector(".photo").src = p;
           Object.keys(map).forEach(function (k) {
             var u = (c[k + "_url"] || "").trim();
             map[k].forEach(function (id) {

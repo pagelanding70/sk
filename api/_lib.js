@@ -80,6 +80,12 @@ function clean(c) {
     if (!u) throw new Error(KEYS[k] + " link অবশ্যই http(s):// দিয়ে শুরু হতে হবে");
     out[k] = u;
   }
+  // hero photo: an uploaded file under assets/ (or a full http(s) URL); falls back to the default photo
+  const p = typeof c.photo_url === "string" ? c.photo_url.trim() : "";
+  if (p === "") out.photo_url = "assets/photo.jpg";
+  else if (p.startsWith("assets/") && /^[A-Za-z0-9._-]+$/.test(p.slice(7)) && !p.includes("..")) out.photo_url = p;
+  else if (httpUrl(p)) out.photo_url = p;
+  else throw new Error("Photo path ঠিক নয়");
   return out;
 }
 

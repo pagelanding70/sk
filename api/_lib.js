@@ -62,12 +62,25 @@ async function putFile(path, contentB64, message) {
   });
 }
 
-const httpUrl = (v) => (typeof v === "string" && /^https?:\/\/[^\s]{3,490}$/i.test(v) ? v : null);
+const httpUrl = (v) => {
+  if (typeof v !== "string" || v.length < 10 || v.length > 500 || /\s/.test(v)) return null;
+  const low = v.toLowerCase();
+  return low.startsWith("https://") || low.startsWith("http://") ? v : null;
+};
+const KEYS = { telegram_url: "Telegram", facebook_url: "Facebook", youtube_url: "YouTube", tiktok_url: "TikTok", support_url: "Support" };
 
+// each link: empty (hides the button) or a valid http(s) URL
 function clean(c) {
-  const url = httpUrl(c && c.telegram_url);
-  if (!url) throw new Error("Telegram link অবশ্যই http(s):// দিয়ে শুরু হতে হবে");
-  return { telegram_url: url };
+  if (!c || typeof c !== "object") throw new Error("Invalid content");
+  const out = {};
+  for (const k of Object.keys(KEYS)) {
+    const v = typeof c[k] === "string" ? c[k].trim() : "";
+    if (v === "") { out[k] = ""; continue; }
+    const u = httpUrl(v);
+    if (!u) throw new Error(KEYS[k] + " link অবশ্যই http(s):// দিয়ে শুরু হতে হবে");
+    out[k] = u;
+  }
+  return out;
 }
 
 module.exports = { safeEq, makeCookie, clearCookie, authed, guard, gh, putFile, clean, configured, BRANCH };

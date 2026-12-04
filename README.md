@@ -1,5 +1,7 @@
-# Landing page (Telegram link editable)
+# RS TRADER SABBIR — links page
 
-Static page + Vercel serverless `/api`. `/admin` → email/password → edit the Telegram button link → Save (commits `content.json`, Vercel redeploys).
+Static page + Vercel serverless `/api`. Links live in `content.json` and are edited at `/admin` (email/password) → Save commits `content.json`, Vercel redeploys. An empty link hides its button (TikTok is empty by default).
 
-Vercel env vars: `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `GITHUB_TOKEN` (fine-grained, this repo only, Contents: Read and write), `SESSION_SECRET` (16+ random chars), `GITHUB_REPO` (e.g. `pagelanding70/sk`, optional), `GITHUB_BRANCH` (optional, default `main`).
+Vercel env vars: `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `GITHUB_TOKEN` (fine-grained, this repo only, Contents: Read and write), `SESSION_SECRET` (16+ random chars), `GITHUB_REPO` (default `pagelanding70/sk`), `GITHUB_BRANCH` (default `main`).
+
+Previous design (trrajonpro landing page) is kept on branch `trrajonpro-landing`.

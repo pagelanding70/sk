@@ -295,6 +295,12 @@
     }
     .btn-tiktok:hover { border-color: rgba(254, 44, 85, 0.55); }
 
+    /* broker buttons: the brand logo fills the icon box */
+    .logo-wrap { background: transparent; overflow: hidden; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+    .logo-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 13px; }
+    .btn-quotex:hover { border-color: rgba(96, 165, 250, 0.5); }
+    .btn-exness:hover { border-color: rgba(250, 204, 21, 0.5); }
+
     /* Text Stack */
     .text-stack {
       display: flex;
@@ -632,6 +638,32 @@
             <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </div>
         </a>
+
+        <a class="link btn-quotex" id="lnk-quotex" href="http://broker-qx.pro/sign-up/?lid=2330534" target="_blank" rel="noopener noreferrer">
+          <div class="icon-wrap logo-wrap">
+            <img src="/assets/quotex.png" alt="Quotex" width="44" height="44">
+          </div>
+          <div class="text-stack">
+            <span class="label">QUOTEX</span>
+            <span class="sublabel">Open your trading account</span>
+          </div>
+          <div class="right-meta">
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+        </a>
+
+        <a class="link btn-exness disabled" id="lnk-exness" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">
+          <div class="icon-wrap logo-wrap">
+            <img src="/assets/exness.png" alt="Exness" width="44" height="44">
+          </div>
+          <div class="text-stack">
+            <span class="label">EXNESS</span>
+            <span class="sublabel">Forex &amp; CFD trading account</span>
+          </div>
+          <div class="right-meta">
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+        </a>
       </nav>
 
       <footer class="footer">
@@ -717,9 +749,11 @@
       }
     });
   
-    // Links come from content.json (editable in /admin). Empty link => button hidden (TikTok: shown but not clickable).
+    // Links come from content.json (editable in /admin). Empty link => button hidden (TikTok / Quotex / Exness: shown but not clickable).
     (function () {
-      var map = { telegram: ["lnk-telegram", "modal-telegram"], facebook: ["lnk-facebook"], youtube: ["lnk-youtube"], tiktok: ["lnk-tiktok"], support: ["lnk-support"] };
+      var map = { telegram: ["lnk-telegram", "modal-telegram"], facebook: ["lnk-facebook"], youtube: ["lnk-youtube"], tiktok: ["lnk-tiktok"], quotex: ["lnk-quotex"], exness: ["lnk-exness"], support: ["lnk-support"] };
+      // these stay visible even with no link (shown dimmed, not clickable)
+      var keep = { tiktok: true, quotex: true, exness: true };
       function ok(u) { return typeof u === "string" && (u.indexOf("https://") === 0 || u.indexOf("http://") === 0); }
       fetch("/content.json?t=" + Date.now(), { cache: "no-store" })
         .then(function (r) { return r.ok ? r.json() : null; })
@@ -736,8 +770,8 @@
               if (ok(u)) {
                 el.href = u; el.hidden = false;
                 el.classList.remove("disabled"); el.removeAttribute("aria-disabled"); el.removeAttribute("tabindex");
-              } else if (k === "tiktok") {
-                // TikTok stays visible but is not clickable until a link is set
+              } else if (keep[k]) {
+                // stays visible but is not clickable until a link is set
                 el.removeAttribute("href"); el.hidden = false;
                 el.classList.add("disabled"); el.setAttribute("aria-disabled", "true"); el.setAttribute("tabindex", "-1");
               } else {

@@ -67,7 +67,7 @@ const httpUrl = (v) => {
   const low = v.toLowerCase();
   return low.startsWith("https://") || low.startsWith("http://") ? v : null;
 };
-const KEYS = { telegram_url: "Telegram", facebook_url: "Facebook", youtube_url: "YouTube", tiktok_url: "TikTok", support_url: "Support" };
+const KEYS = { telegram_url: "Telegram", facebook_url: "Facebook", youtube_url: "YouTube", tiktok_url: "TikTok", quotex_url: "Quotex", exness_url: "Exness", support_url: "Support" };
 
 // each link: empty (hides the button) or a valid http(s) URL
 function clean(c) {
